@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://brsnl1gixelq0"]
+
+[ext_resource type="Script" uid="uid://blauadevb5u50" path="res://scripts/minigames/MGWardrobe.gd" id="1"]
+
+[node name="MGWardrobe" type="VBoxContainer" unique_id=266820095]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

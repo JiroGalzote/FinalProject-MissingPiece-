@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://eecs4vo6nua2"]
+
+[ext_resource type="Script" uid="uid://dijt34wuu8lpv" path="res://scripts/minigames/MGTowel.gd" id="1"]
+
+[node name="MGTowel" type="VBoxContainer" unique_id=1318569377]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

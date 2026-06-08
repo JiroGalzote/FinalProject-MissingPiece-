@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://vaon3utu4ivh"]
+
+[ext_resource type="Script" uid="uid://riboohwsax13" path="res://scripts/minigames/MGSink.gd" id="1"]
+
+[node name="MGSink" type="VBoxContainer" unique_id=1880628629]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

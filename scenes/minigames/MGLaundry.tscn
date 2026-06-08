@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://oqe0er7srxnb"]
+
+[ext_resource type="Script" uid="uid://bavbxp84bg2ud" path="res://scripts/minigames/MGLaundry.gd" id="1"]
+
+[node name="MGLaundry" type="VBoxContainer" unique_id=835550627]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

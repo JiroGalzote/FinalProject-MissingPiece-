@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://1mb8qb3ob0ni"]
+
+[ext_resource type="Script" uid="uid://dy72rheqxo018" path="res://scripts/minigames/MGFilingCabinet.gd" id="1"]
+
+[node name="MGFilingCabinet" type="VBoxContainer" unique_id=706667800]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

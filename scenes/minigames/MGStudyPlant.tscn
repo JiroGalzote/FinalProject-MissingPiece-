@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dgrayw8p34nbe"]
+
+[ext_resource type="Script" uid="uid://cuxgqyomww4tc" path="res://scripts/minigames/MGStudyPlant.gd" id="1"]
+
+[node name="MGStudyPlant" type="VBoxContainer" unique_id=2125833258]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

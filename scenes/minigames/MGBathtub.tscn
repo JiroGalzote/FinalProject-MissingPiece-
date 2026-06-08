@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cdpvkwn4ebhm8"]
+
+[ext_resource type="Script" uid="uid://cjspn7bpumlx5" path="res://scripts/minigames/MGBathtub.gd" id="1"]
+
+[node name="MGBathtub" type="VBoxContainer" unique_id=2058996889]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

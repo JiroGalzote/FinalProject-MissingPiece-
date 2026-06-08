@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c81fk5eq825ry"]
+
+[ext_resource type="Script" uid="uid://chnha5ccu4a53" path="res://scripts/minigames/MGStudyBookshelf.gd" id="1"]
+
+[node name="MGStudyBookshelf" type="VBoxContainer" unique_id=2012319673]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

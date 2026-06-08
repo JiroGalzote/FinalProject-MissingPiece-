@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dx4bten5hjs6e"]
+
+[ext_resource type="Script" uid="uid://cjwrfdclau7bn" path="res://scripts/minigames/MGPortrait.gd" id="1"]
+
+[node name="MGPortrait" type="VBoxContainer" unique_id=460694302]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

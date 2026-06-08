@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bp4f5102rbwnd"]
+
+[ext_resource type="Script" uid="uid://8nram3lcjyws" path="res://scripts/minigames/MGSofa.gd" id="1"]
+
+[node name="MGSofa" type="VBoxContainer" unique_id=2120671935]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

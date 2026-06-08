@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b1r7upbssiefq"]
+
+[ext_resource type="Script" uid="uid://c2xolrpvu1wvy" path="res://scripts/minigames/MGMirrorCab.gd" id="1"]
+
+[node name="MGMirrorCab" type="VBoxContainer" unique_id=428142060]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

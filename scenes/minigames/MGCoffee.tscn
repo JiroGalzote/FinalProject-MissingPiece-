@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bs43l1bcv315v"]
+
+[ext_resource type="Script" uid="uid://bb3c012m0knfw" path="res://scripts/minigames/MGCoffee.gd" id="1"]
+
+[node name="MGCoffee" type="VBoxContainer" unique_id=310528628]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

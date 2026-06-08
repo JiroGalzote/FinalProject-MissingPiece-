@@ -1,0 +1,1042 @@
+[gd_scene format=3 uid="uid://world"]
+
+[ext_resource type="Script" uid="uid://k3ttubcjxnwm" path="res://scripts/RoomManager.gd" id="1"]
+[ext_resource type="Script" uid="uid://4ur6f70fvoq7" path="res://scripts/Player.gd" id="2"]
+[ext_resource type="Script" uid="uid://wvgh8ednmmyq" path="res://scripts/InteractableObject.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://c6mj3lwgn66ed" path="res://assets/sprites/player_idle.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://nve0sfkdabxs" path="res://assets/sprites/floor_planks.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://beghoqfo3k11" path="res://assets/sprites/tiles_bath.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://touaoyo74kwk" path="res://assets/sprites/carpet.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://bc0p8ibwhuf1s" path="res://assets/sprites/door_locked.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://c87lxd81exaae" path="res://assets/sprites/bed.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://djyrpdkdl10p7" path="res://assets/sprites/wardrobe.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://b5mixc0pg2rtx" path="res://assets/sprites/desk.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://cxgcrk0736lb3" path="res://assets/sprites/laundry.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://bajfhp7wiafa6" path="res://assets/sprites/cabinet.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://fjl6baxe06bq" path="res://assets/sprites/bathtub.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://cj8phjlfw4op2" path="res://assets/sprites/toilet.png" id="17"]
+[ext_resource type="Texture2D" uid="uid://g17nyjsnvwms" path="res://assets/sprites/sink.png" id="18"]
+[ext_resource type="Texture2D" uid="uid://cprgfqcbxiarb" path="res://assets/sprites/towel_rack.png" id="20"]
+[ext_resource type="Texture2D" uid="uid://b4j2u23vfjbvs" path="res://assets/sprites/sofa.png" id="21"]
+[ext_resource type="Texture2D" uid="uid://cytev5edc7m8h" path="res://assets/sprites/tv_cabinet.png" id="22"]
+[ext_resource type="Texture2D" uid="uid://b3tamdg0uwi71" path="res://assets/sprites/portrait.png" id="23"]
+[ext_resource type="Texture2D" uid="uid://uhedjvocxuws" path="res://assets/sprites/bookshelf.png" id="24"]
+[ext_resource type="Texture2D" uid="uid://rop0jrxr6xht" path="res://assets/sprites/coffee_table.png" id="25"]
+[ext_resource type="Texture2D" uid="uid://c3344a3ncihw4" path="res://assets/sprites/door.png" id="26"]
+
+[sub_resource type="CapsuleShape2D" id="PlayerCap"]
+height = 20.0
+
+[sub_resource type="RectangleShape2D" id="WallH"]
+size = Vector2(680, 20)
+
+[sub_resource type="RectangleShape2D" id="WallV"]
+size = Vector2(20, 480)
+
+[sub_resource type="RectangleShape2D" id="ObjRect"]
+size = Vector2(60, 60)
+
+[sub_resource type="RectangleShape2D" id="ObjSmall"]
+size = Vector2(40, 40)
+
+[node name="World" type="Node2D" unique_id=1175467827]
+script = ExtResource("1")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=831111196]
+z_index = 10
+position = Vector2(363, 335)
+collision_mask = 2
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=940692447]
+shape = SubResource("PlayerCap")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1175840882]
+texture = ExtResource("4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=990452077]
+
+[node name="SpeechBubble" type="PanelContainer" parent="Player" unique_id=1264020442]
+visible = false
+z_index = 50
+offset_left = -100.0
+offset_top = -55.0
+offset_right = 100.0
+offset_bottom = -5.0
+
+[node name="Label" type="Label" parent="Player/SpeechBubble" unique_id=420586700]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HintTimer" type="Timer" parent="Player" unique_id=1304076620]
+wait_time = 8.0
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=254035929]
+
+[node name="Rooms" type="Node2D" parent="." unique_id=1906489684]
+
+[node name="Bedroom" type="Node2D" parent="Rooms" unique_id=2036990434]
+
+[node name="WallBack" type="ColorRect" parent="Rooms/Bedroom" unique_id=1699684673]
+offset_right = 680.0
+offset_bottom = 108.0
+color = Color(0.76, 0.7, 0.6, 1)
+
+[node name="WallStripe" type="ColorRect" parent="Rooms/Bedroom" unique_id=2097654574]
+offset_top = 70.0
+offset_right = 680.0
+offset_bottom = 80.0
+color = Color(0.5, 0.38, 0.28, 1)
+
+[node name="WallStripe2" type="ColorRect" parent="Rooms/Bedroom" unique_id=364347151]
+offset_top = 84.0
+offset_right = 680.0
+offset_bottom = 88.0
+color = Color(0.5, 0.38, 0.28, 1)
+
+[node name="WallPicture" type="ColorRect" parent="Rooms/Bedroom" unique_id=1576085888]
+z_index = 2
+offset_left = 280.0
+offset_top = 15.0
+offset_right = 360.0
+offset_bottom = 65.0
+color = Color(0.35, 0.28, 0.22, 1)
+
+[node name="WallPictureInner" type="ColorRect" parent="Rooms/Bedroom" unique_id=52460063]
+z_index = 3
+offset_left = 288.0
+offset_top = 22.0
+offset_right = 352.0
+offset_bottom = 58.0
+color = Color(0.55, 0.65, 0.45, 1)
+
+[node name="Lamp1" type="ColorRect" parent="Rooms/Bedroom" unique_id=672193261]
+z_index = 2
+offset_left = 600.0
+offset_top = 85.0
+offset_right = 612.0
+offset_bottom = 200.0
+color = Color(0.6, 0.5, 0.3, 1)
+
+[node name="Lamp1Shade" type="ColorRect" parent="Rooms/Bedroom" unique_id=486050104]
+z_index = 3
+offset_left = 593.0
+offset_top = 85.0
+offset_right = 619.0
+offset_bottom = 105.0
+color = Color(0.9, 0.85, 0.6, 1)
+
+[node name="Floor" type="TextureRect" parent="Rooms/Bedroom" unique_id=559017954]
+texture_repeat = 2
+offset_top = 79.0
+offset_right = 680.0
+offset_bottom = 499.0
+texture = ExtResource("5")
+expand_mode = 2
+stretch_mode = 1
+
+[node name="Rug" type="ColorRect" parent="Rooms/Bedroom" unique_id=373517277]
+z_index = 1
+offset_left = 180.0
+offset_top = 240.0
+offset_right = 500.0
+offset_bottom = 440.0
+color = Color(0.45, 0.25, 0.2, 0.65)
+
+[node name="RugBorder" type="ColorRect" parent="Rooms/Bedroom" unique_id=1211330578]
+z_index = 1
+offset_left = 182.0
+offset_top = 242.0
+offset_right = 498.0
+offset_bottom = 246.0
+color = Color(0.7, 0.5, 0.3, 0.8)
+
+[node name="WallColTop" type="StaticBody2D" parent="Rooms/Bedroom" unique_id=1601598288]
+position = Vector2(340, 10)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bedroom/WallColTop" unique_id=1048587453]
+shape = SubResource("WallH")
+
+[node name="WallColLeft" type="StaticBody2D" parent="Rooms/Bedroom" unique_id=1266176376]
+position = Vector2(10, 260)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bedroom/WallColLeft" unique_id=1135301853]
+shape = SubResource("WallV")
+
+[node name="Bed" type="StaticBody2D" parent="Rooms/Bedroom" unique_id=1253629653]
+position = Vector2(100, 200)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "laundry"
+object_label = "Bed"
+hint_text = "* The sheets are tangled..."
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bedroom/Bed" unique_id=2074705578]
+z_index = 2
+texture = ExtResource("11")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bedroom/Bed" unique_id=32778065]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bedroom/Bed" unique_id=28679335]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bedroom/Bed" unique_id=555270220]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("11")
+
+[node name="Wardrobe" type="StaticBody2D" parent="Rooms/Bedroom" unique_id=1204914078]
+position = Vector2(353, 164)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "wardrobe"
+object_label = "Wardrobe"
+hint_text = "* Clothes everywhere..."
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bedroom/Wardrobe" unique_id=596038295]
+z_index = 2
+texture = ExtResource("12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bedroom/Wardrobe" unique_id=615875950]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bedroom/Wardrobe" unique_id=822947998]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bedroom/Wardrobe" unique_id=101164317]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("12")
+
+[node name="Desk" type="StaticBody2D" parent="Rooms/Bedroom" unique_id=567388748]
+position = Vector2(500, 180)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "desk"
+object_label = "Desk"
+hint_text = "* Papers on the desk..."
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bedroom/Desk" unique_id=1214260889]
+z_index = 2
+texture = ExtResource("13")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bedroom/Desk" unique_id=840373067]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bedroom/Desk" unique_id=1138744789]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bedroom/Desk" unique_id=960336514]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("13")
+
+[node name="Laundry" type="StaticBody2D" parent="Rooms/Bedroom" unique_id=25070533]
+position = Vector2(542, 407)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "laundry"
+object_label = "Laundry Pile"
+hint_text = "* That pile of clothes looks suspicious."
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bedroom/Laundry" unique_id=1197516307]
+z_index = 2
+texture = ExtResource("14")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bedroom/Laundry" unique_id=1208538563]
+shape = SubResource("ObjSmall")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bedroom/Laundry" unique_id=2068933405]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bedroom/Laundry" unique_id=1327995575]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("14")
+
+[node name="Cabinet" type="StaticBody2D" parent="Rooms/Bedroom" unique_id=718561609]
+position = Vector2(107, 396)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "cabinet"
+object_label = "Cabinet"
+hint_text = "* The cabinet drawer is ajar."
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bedroom/Cabinet" unique_id=1182848219]
+z_index = 2
+texture = ExtResource("15")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bedroom/Cabinet" unique_id=1188383182]
+shape = SubResource("ObjSmall")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bedroom/Cabinet" unique_id=1744658996]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bedroom/Cabinet" unique_id=1856379435]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("15")
+
+[node name="Bookshelf_Bed" type="StaticBody2D" parent="Rooms/Bedroom" unique_id=1580952597]
+position = Vector2(233, 162)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "bookshelf_bed"
+object_label = "Bookshelf"
+hint_text = "* Books packed tight on the shelf."
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bedroom/Bookshelf_Bed" unique_id=478976843]
+z_index = 2
+texture = ExtResource("24")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bedroom/Bookshelf_Bed" unique_id=673093101]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bedroom/Bookshelf_Bed" unique_id=1389406874]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bedroom/Bookshelf_Bed" unique_id=2011958103]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("24")
+
+[node name="UnderBed" type="StaticBody2D" parent="Rooms/Bedroom" unique_id=899573024]
+position = Vector2(100, 270)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "underbed"
+object_label = "Under the Bed"
+hint_text = "* Something might be under the bed."
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bedroom/UnderBed" unique_id=494210414]
+modulate = Color(0.5, 0.5, 0.5, 1)
+z_index = 4
+texture = ExtResource("11")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bedroom/UnderBed" unique_id=1159581951]
+shape = SubResource("ObjSmall")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bedroom/UnderBed" unique_id=1682444397]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bedroom/UnderBed" unique_id=1263787225]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 5
+texture = ExtResource("11")
+
+[node name="DoorToBathroom" type="Node2D" parent="Rooms/Bedroom" unique_id=317701742]
+position = Vector2(660, 300)
+
+[node name="SpriteLocked" type="Sprite2D" parent="Rooms/Bedroom/DoorToBathroom" unique_id=2117536489]
+z_index = 5
+texture = ExtResource("10")
+
+[node name="SpriteOpen" type="Sprite2D" parent="Rooms/Bedroom/DoorToBathroom" unique_id=1823808591]
+visible = false
+z_index = 5
+texture = ExtResource("26")
+
+[node name="LockLabel" type="Label" parent="Rooms/Bedroom/DoorToBathroom" unique_id=949165624]
+z_index = 10
+offset_left = -60.0
+offset_top = -70.0
+offset_right = 60.0
+offset_bottom = -30.0
+horizontal_alignment = 1
+
+[node name="Bathroom" type="Node2D" parent="Rooms" unique_id=1001234567]
+position = Vector2(680, 0)
+
+[node name="WallBack" type="ColorRect" parent="Rooms/Bathroom" unique_id=519564150]
+offset_right = 680.0
+offset_bottom = 108.0
+color = Color(0.72, 0.78, 0.8, 1)
+
+[node name="WallTiles" type="ColorRect" parent="Rooms/Bathroom" unique_id=1878214292]
+z_index = 1
+offset_top = 30.0
+offset_right = 680.0
+offset_bottom = 108.0
+color = Color(0.6, 0.75, 0.8, 1)
+
+[node name="TileGrid1" type="ColorRect" parent="Rooms/Bathroom" unique_id=1952630332]
+z_index = 2
+offset_top = 30.0
+offset_right = 680.0
+offset_bottom = 32.0
+color = Color(0.45, 0.6, 0.65, 1)
+
+[node name="TileGrid2" type="ColorRect" parent="Rooms/Bathroom" unique_id=1167123467]
+z_index = 2
+offset_top = 62.0
+offset_right = 680.0
+offset_bottom = 64.0
+color = Color(0.45, 0.6, 0.65, 1)
+
+[node name="TileGrid3" type="ColorRect" parent="Rooms/Bathroom" unique_id=973063540]
+z_index = 2
+offset_top = 94.0
+offset_right = 680.0
+offset_bottom = 96.0
+color = Color(0.45, 0.6, 0.65, 1)
+
+[node name="Floor" type="TextureRect" parent="Rooms/Bathroom" unique_id=18176135]
+texture_repeat = 2
+offset_top = 100.0
+offset_right = 680.0
+offset_bottom = 520.0
+texture = ExtResource("6")
+stretch_mode = 1
+
+[node name="WallColTop" type="StaticBody2D" parent="Rooms/Bathroom" unique_id=845641198]
+position = Vector2(340, 10)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bathroom/WallColTop" unique_id=2070091334]
+shape = SubResource("WallH")
+
+[node name="Bathtub" type="StaticBody2D" parent="Rooms/Bathroom" unique_id=105169565]
+position = Vector2(150, 220)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "bathtub"
+object_label = "Bathtub"
+hint_text = "* The bathtub has something wedged by the faucet."
+room_level = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bathroom/Bathtub" unique_id=1066538713]
+z_index = 2
+texture = ExtResource("16")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bathroom/Bathtub" unique_id=2005932045]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bathroom/Bathtub" unique_id=1965752997]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bathroom/Bathtub" unique_id=155589790]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("16")
+
+[node name="Toilet" type="StaticBody2D" parent="Rooms/Bathroom" unique_id=1193508721]
+position = Vector2(420, 180)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "toilet_deco"
+object_label = "Toilet"
+hint_text = "* Nothing here... hopefully."
+room_level = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bathroom/Toilet" unique_id=1079294524]
+z_index = 2
+texture = ExtResource("17")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bathroom/Toilet" unique_id=1639097587]
+shape = SubResource("ObjSmall")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bathroom/Toilet" unique_id=93694137]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bathroom/Toilet" unique_id=123810010]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("17")
+
+[node name="Sink" type="StaticBody2D" parent="Rooms/Bathroom" unique_id=277637801]
+position = Vector2(550, 180)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "sink"
+object_label = "Sink"
+hint_text = "* The cabinet under the sink..."
+room_level = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bathroom/Sink" unique_id=1692672217]
+z_index = 2
+texture = ExtResource("18")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bathroom/Sink" unique_id=1867202584]
+shape = SubResource("ObjSmall")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bathroom/Sink" unique_id=1971358787]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bathroom/Sink" unique_id=59268899]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("18")
+
+[node name="MirrorCab" type="StaticBody2D" parent="Rooms/Bathroom" unique_id=26068854]
+position = Vector2(550, 140)
+rotation = -1.5720186
+collision_layer = 0
+script = ExtResource("3")
+object_id = "mirror_cab"
+object_label = "Mirror Cabinet"
+hint_text = "* The medicine cabinet might have something."
+room_level = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bathroom/MirrorCab" unique_id=847378050]
+z_index = 2
+texture = ExtResource("26")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bathroom/MirrorCab" unique_id=898779007]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bathroom/MirrorCab" unique_id=2094941018]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bathroom/MirrorCab" unique_id=1233427978]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("26")
+
+[node name="Towel" type="StaticBody2D" parent="Rooms/Bathroom" unique_id=80112700]
+position = Vector2(300, 180)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "towel"
+object_label = "Towel Rack"
+hint_text = "* Something folded into the towels?"
+room_level = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Bathroom/Towel" unique_id=283176737]
+z_index = 2
+texture = ExtResource("20")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Bathroom/Towel" unique_id=524776347]
+shape = SubResource("ObjSmall")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Bathroom/Towel" unique_id=718083574]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Bathroom/Towel" unique_id=1957661307]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("20")
+
+[node name="DoorToLiving" type="Node2D" parent="Rooms/Bathroom" unique_id=1882503392]
+position = Vector2(660, 300)
+
+[node name="SpriteLocked" type="Sprite2D" parent="Rooms/Bathroom/DoorToLiving" unique_id=1181132851]
+z_index = 5
+texture = ExtResource("10")
+
+[node name="SpriteOpen" type="Sprite2D" parent="Rooms/Bathroom/DoorToLiving" unique_id=1184591441]
+visible = false
+z_index = 5
+texture = ExtResource("26")
+
+[node name="LockLabel" type="Label" parent="Rooms/Bathroom/DoorToLiving" unique_id=1641624401]
+z_index = 10
+offset_left = -60.0
+offset_top = -70.0
+offset_right = 60.0
+offset_bottom = -30.0
+horizontal_alignment = 1
+
+[node name="LivingRoom" type="Node2D" parent="Rooms" unique_id=92363823]
+position = Vector2(1360, 0)
+
+[node name="WallBack" type="ColorRect" parent="Rooms/LivingRoom" unique_id=1032777990]
+offset_right = 680.0
+offset_bottom = 108.0
+color = Color(0.78, 0.72, 0.65, 1)
+
+[node name="WallWainscot" type="ColorRect" parent="Rooms/LivingRoom" unique_id=1829278301]
+offset_top = 75.0
+offset_right = 680.0
+offset_bottom = 108.0
+color = Color(0.65, 0.58, 0.5, 1)
+
+[node name="WallWainscotLine" type="ColorRect" parent="Rooms/LivingRoom" unique_id=659441560]
+offset_top = 73.0
+offset_right = 680.0
+offset_bottom = 77.0
+color = Color(0.42, 0.36, 0.28, 1)
+
+[node name="WindowLeft" type="ColorRect" parent="Rooms/LivingRoom" unique_id=717930508]
+z_index = 2
+offset_left = 80.0
+offset_top = 15.0
+offset_right = 150.0
+offset_bottom = 68.0
+color = Color(0.55, 0.75, 0.9, 1)
+
+[node name="WindowFrame" type="ColorRect" parent="Rooms/LivingRoom" unique_id=1733319418]
+z_index = 3
+offset_left = 78.0
+offset_top = 13.0
+offset_right = 152.0
+offset_bottom = 70.0
+color = Color(0.35, 0.28, 0.22, 0)
+
+[node name="Floor" type="TextureRect" parent="Rooms/LivingRoom" unique_id=1507494126]
+texture_repeat = 2
+offset_top = 100.0
+offset_right = 680.0
+offset_bottom = 520.0
+texture = ExtResource("8")
+
+[node name="LivingRug" type="ColorRect" parent="Rooms/LivingRoom" unique_id=585147874]
+z_index = 1
+offset_left = 150.0
+offset_top = 260.0
+offset_right = 530.0
+offset_bottom = 430.0
+color = Color(0.25, 0.35, 0.5, 0.55)
+
+[node name="WallColTop" type="StaticBody2D" parent="Rooms/LivingRoom" unique_id=1384264736]
+position = Vector2(340, 10)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/LivingRoom/WallColTop" unique_id=543833201]
+shape = SubResource("WallH")
+
+[node name="Sofa" type="StaticBody2D" parent="Rooms/LivingRoom" unique_id=1857761373]
+position = Vector2(417, 385)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "sofa"
+object_label = "Sofa"
+hint_text = "* Soft cushions — good hiding spot."
+room_level = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/LivingRoom/Sofa" unique_id=1945746005]
+z_index = 2
+texture = ExtResource("21")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/LivingRoom/Sofa" unique_id=552209306]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/LivingRoom/Sofa" unique_id=185666347]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/LivingRoom/Sofa" unique_id=1458297112]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("21")
+
+[node name="TVCab" type="StaticBody2D" parent="Rooms/LivingRoom" unique_id=2015780189]
+position = Vector2(400, 200)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "tvcab"
+object_label = "TV Cabinet"
+hint_text = "* The TV cabinet has lots of drawers."
+room_level = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/LivingRoom/TVCab" unique_id=2099112288]
+z_index = 2
+texture = ExtResource("22")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/LivingRoom/TVCab" unique_id=1597748349]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/LivingRoom/TVCab" unique_id=1101377773]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/LivingRoom/TVCab" unique_id=1941526900]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("22")
+
+[node name="Portrait" type="StaticBody2D" parent="Rooms/LivingRoom" unique_id=1754411186]
+position = Vector2(580, 140)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "portrait"
+object_label = "Portrait"
+hint_text = "* The portrait hangs slightly crooked..."
+room_level = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/LivingRoom/Portrait" unique_id=288393992]
+z_index = 2
+texture = ExtResource("23")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/LivingRoom/Portrait" unique_id=1103669371]
+shape = SubResource("ObjSmall")
+
+[node name="PromptLabel" type="Label" parent="Rooms/LivingRoom/Portrait" unique_id=617555423]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/LivingRoom/Portrait" unique_id=1681539914]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("23")
+
+[node name="Bookshelf_Liv" type="StaticBody2D" parent="Rooms/LivingRoom" unique_id=1533981193]
+position = Vector2(100, 180)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "bookshelf_liv"
+object_label = "Bookshelf"
+hint_text = "* A tall bookshelf full of volumes."
+room_level = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/LivingRoom/Bookshelf_Liv" unique_id=1444404879]
+z_index = 2
+texture = ExtResource("24")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/LivingRoom/Bookshelf_Liv" unique_id=602376537]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/LivingRoom/Bookshelf_Liv" unique_id=407688863]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/LivingRoom/Bookshelf_Liv" unique_id=1285236904]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("24")
+
+[node name="Coffee" type="StaticBody2D" parent="Rooms/LivingRoom" unique_id=1901697699]
+position = Vector2(114, 389)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "coffee"
+object_label = "Coffee Table"
+hint_text = "* Papers scattered on the coffee table."
+room_level = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/LivingRoom/Coffee" unique_id=1375665313]
+z_index = 2
+texture = ExtResource("25")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/LivingRoom/Coffee" unique_id=985754360]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/LivingRoom/Coffee" unique_id=1698431918]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/LivingRoom/Coffee" unique_id=945012873]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("25")
+
+[node name="DoorToStudy" type="Node2D" parent="Rooms/LivingRoom" unique_id=1114710903]
+position = Vector2(660, 300)
+
+[node name="SpriteLocked" type="Sprite2D" parent="Rooms/LivingRoom/DoorToStudy" unique_id=1531278864]
+z_index = 5
+texture = ExtResource("10")
+
+[node name="SpriteOpen" type="Sprite2D" parent="Rooms/LivingRoom/DoorToStudy" unique_id=1358935549]
+visible = false
+z_index = 5
+texture = ExtResource("26")
+
+[node name="LockLabel" type="Label" parent="Rooms/LivingRoom/DoorToStudy" unique_id=1674972501]
+z_index = 10
+offset_left = -60.0
+offset_top = -70.0
+offset_right = 60.0
+offset_bottom = -30.0
+horizontal_alignment = 1
+
+[node name="Study" type="Node2D" parent="Rooms" unique_id=977132287]
+position = Vector2(2040, 0)
+
+[node name="WallBack" type="ColorRect" parent="Rooms/Study" unique_id=1326976011]
+offset_right = 680.0
+offset_bottom = 108.0
+color = Color(0.62, 0.65, 0.55, 1)
+
+[node name="WallPanels" type="ColorRect" parent="Rooms/Study" unique_id=1328532924]
+offset_top = 55.0
+offset_right = 680.0
+offset_bottom = 108.0
+color = Color(0.5, 0.42, 0.32, 1)
+
+[node name="WallPanelLine" type="ColorRect" parent="Rooms/Study" unique_id=429401620]
+offset_top = 53.0
+offset_right = 680.0
+offset_bottom = 57.0
+color = Color(0.35, 0.28, 0.2, 1)
+
+[node name="WallDivider1" type="ColorRect" parent="Rooms/Study" unique_id=1136754213]
+offset_left = 225.0
+offset_top = 55.0
+offset_right = 229.0
+offset_bottom = 108.0
+color = Color(0.35, 0.28, 0.2, 1)
+
+[node name="WallDivider2" type="ColorRect" parent="Rooms/Study" unique_id=1865920537]
+offset_left = 450.0
+offset_top = 55.0
+offset_right = 454.0
+offset_bottom = 108.0
+color = Color(0.35, 0.28, 0.2, 1)
+
+[node name="StudyClock" type="ColorRect" parent="Rooms/Study" unique_id=1393057362]
+z_index = 2
+offset_left = 310.0
+offset_top = 12.0
+offset_right = 370.0
+offset_bottom = 52.0
+color = Color(0.3, 0.25, 0.18, 1)
+
+[node name="Floor" type="TextureRect" parent="Rooms/Study" unique_id=774726294]
+modulate = Color(0.75, 0.65, 0.5, 1)
+texture_repeat = 2
+offset_top = 100.0
+offset_right = 680.0
+offset_bottom = 520.0
+texture = ExtResource("5")
+stretch_mode = 1
+
+[node name="StudyRug" type="ColorRect" parent="Rooms/Study" unique_id=936163301]
+z_index = 1
+offset_left = 200.0
+offset_top = 270.0
+offset_right = 480.0
+offset_bottom = 420.0
+color = Color(0.28, 0.22, 0.38, 0.6)
+
+[node name="WallColTop" type="StaticBody2D" parent="Rooms/Study" unique_id=1988015777]
+position = Vector2(340, 10)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Study/WallColTop" unique_id=2137125604]
+shape = SubResource("WallH")
+
+[node name="WallColRight" type="StaticBody2D" parent="Rooms/Study" unique_id=1927475986]
+position = Vector2(670, 260)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Study/WallColRight" unique_id=958999751]
+shape = SubResource("WallV")
+
+[node name="StudyDesk" type="StaticBody2D" parent="Rooms/Study" unique_id=608737731]
+position = Vector2(339, 209)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "study_desk"
+object_label = "Study Desk"
+hint_text = "* A cluttered desk covered in papers."
+room_level = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Study/StudyDesk" unique_id=1187161436]
+modulate = Color(0.8, 0.7, 0.5, 1)
+z_index = 2
+texture = ExtResource("13")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Study/StudyDesk" unique_id=648145821]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Study/StudyDesk" unique_id=492638332]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Study/StudyDesk" unique_id=1478706798]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("13")
+
+[node name="FilingCabinet" type="StaticBody2D" parent="Rooms/Study" unique_id=1461181742]
+position = Vector2(560, 220)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "filing_cabinet"
+object_label = "Filing Cabinet"
+hint_text = "* Four heavy drawers. What's inside?"
+room_level = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Study/FilingCabinet" unique_id=337535673]
+modulate = Color(0.7, 0.7, 0.8, 1)
+z_index = 2
+texture = ExtResource("15")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Study/FilingCabinet" unique_id=1326123792]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Study/FilingCabinet" unique_id=1398787024]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Study/FilingCabinet" unique_id=110696553]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("15")
+
+[node name="StudyBookshelf" type="StaticBody2D" parent="Rooms/Study" unique_id=138675770]
+position = Vector2(120, 190)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "study_bookshelf"
+object_label = "Reference Books"
+hint_text = "* Rows of thick reference books."
+room_level = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms/Study/StudyBookshelf" unique_id=1295706985]
+modulate = Color(0.6, 0.5, 0.35, 1)
+z_index = 2
+texture = ExtResource("24")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Study/StudyBookshelf" unique_id=1361601295]
+shape = SubResource("ObjRect")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Study/StudyBookshelf" unique_id=517135016]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="Sprite2D" parent="Rooms/Study/StudyBookshelf" unique_id=2007434064]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 3
+texture = ExtResource("24")
+
+[node name="StudyPlant" type="StaticBody2D" parent="Rooms/Study" unique_id=2004584636]
+position = Vector2(246, 212)
+collision_layer = 0
+script = ExtResource("3")
+object_id = "study_plant"
+object_label = "Potted Plant"
+hint_text = "* The soil looks recently disturbed."
+room_level = 4
+
+[node name="PlantPot" type="ColorRect" parent="Rooms/Study/StudyPlant" unique_id=689068636]
+z_index = 2
+offset_left = -18.0
+offset_right = 18.0
+offset_bottom = 35.0
+color = Color(0.55, 0.35, 0.22, 1)
+
+[node name="PlantLeaves" type="ColorRect" parent="Rooms/Study/StudyPlant" unique_id=1377735543]
+z_index = 3
+offset_left = -22.0
+offset_top = -30.0
+offset_right = 22.0
+offset_bottom = 5.0
+color = Color(0.22, 0.55, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/Study/StudyPlant" unique_id=1301154348]
+shape = SubResource("ObjSmall")
+
+[node name="PromptLabel" type="Label" parent="Rooms/Study/StudyPlant" unique_id=1116547807]
+z_index = 20
+offset_left = -50.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -60.0
+
+[node name="Highlight" type="ColorRect" parent="Rooms/Study/StudyPlant" unique_id=1765461596]
+visible = false
+modulate = Color(1, 0.9, 0.3, 0.4)
+z_index = 4
+offset_left = -22.0
+offset_top = -30.0
+offset_right = 22.0
+offset_bottom = 35.0
+color = Color(1, 1, 0.5, 0.3)
+
+[node name="WallColbottom" type="StaticBody2D" parent="Rooms" unique_id=211975842]
+position = Vector2(1390, 511)
+rotation = 3.134239
+scale = Vector2(4.0853662, 1.8387234)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/WallColbottom" unique_id=1262144559]
+shape = SubResource("WallH")
